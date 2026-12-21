@@ -1,0 +1,19 @@
+{
+  "name": "Magicweave.Editor",
+  "rootNamespace": "Magicweave.Editor",
+  "references": [
+    "Magicweave.Core",
+    "Magicweave"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

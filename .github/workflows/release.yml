@@ -1,0 +1,53 @@
+name: release
+
+# Builds the release on a version tag: a .tgz of the package and its sha256.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [ "$TAG" = "v$version" ] || { echo "tag $TAG and package.json $version differ" >&2; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$TAG is not on main" >&2; exit 1; }
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "release $TAG already exists" >&2; exit 1; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      # A Unity package tarball: one top folder, "package".
+      - name: Build the tarball
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=tar --prefix=package/ HEAD ':(exclude).github' | gzip -n > "dist/xyz.magicweave.sdk-${VERSION}.tgz"
+          (cd dist && sha256sum "xyz.magicweave.sdk-${VERSION}.tgz" > "xyz.magicweave.sdk-${VERSION}.tgz.sha256")
+          cat "dist/xyz.magicweave.sdk-${VERSION}.tgz.sha256"
+          tar -tzf "dist/xyz.magicweave.sdk-${VERSION}.tgz" | grep -x 'package/package.json' >/dev/null
+
+      - name: Create the release
+        run: |
+          set -euo pipefail
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Magicweave SDK for Unity ${VERSION}. See CHANGELOG.md." > notes.md
+          pre=""
+          case "$VERSION" in *-*) pre="--prerelease" ;; esac
+          gh release create "$TAG" "dist/xyz.magicweave.sdk-${VERSION}.tgz" "dist/xyz.magicweave.sdk-${VERSION}.tgz.sha256" \
+            --verify-tag $pre --title "Magicweave SDK for Unity ${VERSION}" --notes-file notes.md

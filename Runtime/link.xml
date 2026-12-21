@@ -1,0 +1,17 @@
+<linker>
+  <!-- Read by the linker processor (Editor/MagicweaveLinker.cs); Unity does not read a link.xml
+       inside a package on its own. Everything in Magicweave.Core is preserved: the models are
+       reached only through Json.NET's reflection, which no static analysis sees. -->
+  <assembly fullname="Magicweave.Core" preserve="all" />
+  <!-- The Unity adapter (host, clock, UnityWebRequest transport) is reached only through its
+       [RuntimeInitializeOnLoadMethod]; keep it whole so a high-stripping IL2CPP build cannot drop the platform
+       the SDK looks for (invalid_configuration in release builds only). -->
+  <assembly fullname="Magicweave" preserve="all" />
+  <!-- Json.NET types the SDK's converters and serializer reach by reflection. -->
+  <assembly fullname="Newtonsoft.Json">
+    <namespace fullname="Newtonsoft.Json.Converters" preserve="all" />
+    <namespace fullname="Newtonsoft.Json.Serialization" preserve="all" />
+    <namespace fullname="Newtonsoft.Json.Linq" preserve="all" />
+    <namespace fullname="Newtonsoft.Json.Utilities" preserve="all" />
+  </assembly>
+</linker>

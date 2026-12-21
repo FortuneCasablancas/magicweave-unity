@@ -1,0 +1,24 @@
+{
+  "name": "xyz.magicweave.sdk",
+  "displayName": "Magicweave SDK",
+  "version": "2.2.0",
+  "unity": "2022.3",
+  "unityRelease": "0f1",
+  "description": "The Magicweave SDK for Unity: sign-in, economy, saves, documents, rooms, realtime, consent and the PostHog mirror.",
+  "keywords": [
+    "magicweave",
+    "backend",
+    "multiplayer",
+    "economy",
+    "webgl"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Magicweave"
+  },
+  "dependencies": {
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}
