@@ -44,7 +44,7 @@ A write that pays out or changes something takes an id the game chooses:
 | `Buy` | `purchaseId` |
 
 - Make the id yourself (`Guid.NewGuid().ToString("N")`). The SDK never makes one and never changes yours.
-- **Save the id (PlayerPrefs, a file, the player's save) before the call.** After a crash, call again with the same id. A repeated answer is a success. Charges, item movements, spins and draws carry `Replayed`. `Report` and `StartSession` do not: a replayed `Report` is the same `EventId` answered again, so never use it to dedupe or count.
+- **Save the id (PlayerPrefs, a file, the player's save) before the call.** After a crash, call again with the same id. A repeated answer is a success. Charges, item movements, spins and draws carry `Replayed`. `Report` and `StartSession` do not (the `Effects` of `Report` can have their own `Replayed`, but a missing one does not prove a first delivery): a replayed `Report` is the same `EventId` answered again, so never use it to dedupe or count.
 - A new action gets a new id. A retry of the same action gets the same id.
 - `WriteSave`, `PutDocument`, `PatchDocument` and `room.Set` take an expected version: `SaveVersion.Empty` (0) creates, the version you read updates, `SaveVersion.Replace` (-1) replaces. That is a version check, not an id.
 - Never retry `CreateDocument` by hand after a retryable error: the server picks the id, so a second call can create a second document. The same goes for `AdIntent`. Sign-in is also sent once.

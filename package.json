@@ -1,7 +1,7 @@
 {
   "name": "xyz.magicweave.sdk",
   "displayName": "Magicweave SDK",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "unity": "2022.3",
   "unityRelease": "0f1",
   "description": "The Magicweave SDK for Unity: sign-in, economy, saves, documents, rooms, realtime, consent and the PostHog mirror.",
@@ -12,6 +12,13 @@
     "economy",
     "webgl"
   ],
+  "documentationUrl": "https://docs.magicweave.xyz/sdks/",
+  "changelogUrl": "https://github.com/FortuneCasablancas/magicweave-unity/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/FortuneCasablancas/magicweave-unity/blob/main/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FortuneCasablancas/magicweave-unity.git"
+  },
   "license": "Apache-2.0",
   "author": {
     "name": "Magicweave"

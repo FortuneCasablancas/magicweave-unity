@@ -398,6 +398,11 @@ namespace Magicweave
         [JsonProperty("period_started_at")]
         public string PeriodStartedAt { get; set; }
 
+        /// <summary>When this period closes and the next opens: the end the period was opened with, from the board's cycle (the project's game day for a board that follows it), and the same instant the board turns over at. Absent on a board that never resets.…</summary>
+        [Preserve]
+        [JsonProperty("period_ends_at")]
+        public string PeriodEndsAt { get; set; }
+
         /// <summary>How many players are ranked in this period, so you can render "9 of 4,312" without a second call.</summary>
         [Preserve]
         [JsonProperty("total", NullValueHandling = NullValueHandling.Include)]
@@ -1289,6 +1294,11 @@ namespace Magicweave
         [Preserve]
         [JsonProperty("reason", NullValueHandling = NullValueHandling.Include)]
         public string Reason { get; set; }
+
+        /// <summary>Present on `reward_limit_reached`: when the limit reopens, which is the end of the rule's period on the project's game day. Show it in the player's words ("back tomorrow", "back in 3h"); it is the same boundary the reward's own period used…</summary>
+        [Preserve]
+        [JsonProperty("reset_at")]
+        public string ResetAt { get; set; }
     }
 
     /// <summary>What one rule did. A rule may move a balance, hand over items, or both in one go — so the currency fields are absent when it moved no balance, and `items` is absent when it moved no items.</summary>
@@ -1344,6 +1354,16 @@ namespace Magicweave
         [Preserve]
         [JsonProperty("stat_value_after")]
         public long? StatValueAfter { get; set; }
+
+        /// <summary>How far the rule moved the stat, after the stat's own bounds and any `within` limit: the points analogue of `delta`, which means coins and items only. On a replay it is the original write's. Absent when the write was recorded before deltas…</summary>
+        [Preserve]
+        [JsonProperty("stat_delta")]
+        public long? StatDelta { get; set; }
+
+        /// <summary>True when this event had already been applied to this rule and nothing moved. The effect is the original's, returned so a client that retried after a timeout learns what the event earned.</summary>
+        [Preserve]
+        [JsonProperty("replayed")]
+        public bool? Replayed { get; set; }
     }
 
     [Preserve]

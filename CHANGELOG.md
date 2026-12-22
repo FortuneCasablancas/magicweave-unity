@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.0] - 2026-12-22
+
+- Event effects have `Replayed` (that rule had already applied this event) and `StatDelta` (how far the rule moved a stat).
+- A refused reward with reason `reward_limit_reached` has `ResetAt`: when the limit opens again.
+- A leaderboard has `PeriodEndsAt`: when this period closes.
+- The README says what has been tested (the Unity editor and WebGL) and that Android has not run on a device yet.
+- `package.json` links to the docs, this changelog, the licence and the public repository.
+
 ## [2.2.0] - 2026-12-21
 
 First public release of the Magicweave SDK for Unity (2022.3 and later). It is numbered 2.2.0 to match the TypeScript SDK and the API contract it is tested against. The licence is Apache-2.0. Install it by git URL (see the README).

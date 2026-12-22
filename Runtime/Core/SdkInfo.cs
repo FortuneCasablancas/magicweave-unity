@@ -3,7 +3,7 @@ namespace Magicweave
     internal static class SdkInfo
     {
         // Must equal "version" in package.json.
-        public const string Version = "2.2.0";
+        public const string Version = "2.3.0";
 
         public const string Name = "magicweave-unity";
 

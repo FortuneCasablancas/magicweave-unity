@@ -1,18 +1,18 @@
 # Magicweave SDK for Unity
 
-The Magicweave game backend for Unity 2022.3 and later: sign-in, wallet, stats, items, shops, leaderboards, saves, rooms and realtime. Package `xyz.magicweave.sdk`, namespace `Magicweave`. It works in desktop, Android and WebGL players.
+The Magicweave game backend for Unity 2022.3 and later: sign-in, wallet, stats, items, shops, leaderboards, saves, rooms and realtime. Package `xyz.magicweave.sdk`, namespace `Magicweave`. Tested in the Unity editor and in a WebGL player. Android compiles, but has not been tested on a device yet.
 
-Version 2.2.0. It is numbered to match the TypeScript SDK and the API contract. Licence: Apache-2.0.
+Version 2.3.0. It is tested against the same API contract as the TypeScript SDK. Licence: Apache-2.0.
 
 ## Install
 
 Add this line to your project's `Packages/manifest.json`, under `dependencies`:
 
 ```json
-"xyz.magicweave.sdk": "https://github.com/FortuneCasablancas/magicweave-unity.git#v2.2.0"
+"xyz.magicweave.sdk": "https://github.com/FortuneCasablancas/magicweave-unity.git#v2.3.0"
 ```
 
-Or in Unity: **Window > Package Manager > + > Add package from git URL**, and paste `https://github.com/FortuneCasablancas/magicweave-unity.git#v2.2.0`. To update, change the tag after `#`. The package needs `com.unity.nuget.newtonsoft-json`; Unity installs it for you.
+Or in Unity: **Window > Package Manager > + > Add package from git URL**, and paste `https://github.com/FortuneCasablancas/magicweave-unity.git#v2.3.0`. To update, change the tag after `#`. The package needs `com.unity.nuget.newtonsoft-json`; Unity installs it for you.
 
 `AGENTS.md` inside the package holds the short rules for a coding agent that writes game code with the SDK. Point your agent at it.
 
@@ -115,6 +115,8 @@ catch (MagicweaveException e)
 ## Ids
 
 A write that pays out or changes something takes an id your game makes: `Report` takes `EventId`, `Buy` takes `purchaseId`, and so on for charges, item use, spins and box draws. **Save the id before the call.** After a crash, call again with the same id: a repeated answer is a success. A new action gets a new id; a retry of the same action gets the same id.
+
+Each entry of `Report`'s `Effects` has `Replayed` (`true`: that rule had already applied this event and nothing moved now; missing does not prove a first delivery) and `StatDelta` (how far the rule moved a stat; on a replay, the first answer's amount). Both are `null` when the server leaves them out. A `Refused` entry with reason `reward_limit_reached` has `ResetAt`: when the limit opens again. `Leaderboard()` returns `PeriodEndsAt`: when this period closes, `null` on a board with no end, and in the past once a board has finished. The two times are strings in RFC 3339 form.
 
 ## Web games (WebGL)
 
